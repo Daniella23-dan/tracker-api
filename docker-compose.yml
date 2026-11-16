@@ -1,0 +1,29 @@
+# One command:  docker compose up --build
+# Needs a .env file with POSTGRES_PASSWORD (copy .env.example).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tracker_user
+      POSTGRES_DB: tracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Run automatically the first time the database volume is created:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker_user -d tracker"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://tracker_user:${POSTGRES_PASSWORD}@db:5432/tracker
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
