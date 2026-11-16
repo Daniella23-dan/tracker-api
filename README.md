@@ -169,3 +169,12 @@ Errors are JSON with a readable message, e.g. `{"error":{"code":"invalid_attenda
 * No authentication: attendance requests carry `trainer_id` (the caller picks the acting trainer).
 * Business-rule enforcement is described in `DESIGN.md`. Everything important is enforced in PostgreSQL
   itself, so it also holds if someone writes to the database directly.
+
+## Troubleshooting: opening the app from another device
+
+By default Flask only listens on this computer (`localhost`). To open it from a phone on the same Wi-Fi:
+
+1. Start it with `flask --app wsgi run --host 0.0.0.0` and find the computer's address with `hostname -I`.
+2. Open `http://<that-address>:5000/docs` on the phone (`http://`, not `https://`).
+3. On Ubuntu the firewall may block it: `sudo ufw allow 5000/tcp` (remove it afterwards with `sudo ufw delete allow 5000/tcp`).
+4. Some routers (and guest Wi-Fi) block devices from reaching each other ("client isolation"); then it cannot work on that network.
