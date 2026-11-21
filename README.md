@@ -1,5 +1,7 @@
 # iSpark Tracker API
 
+Demo video (4:38):https://drive.google.com/file/d/1RM0kS1_8dM4DWWKeXhTSoJd9WmSzhoAJ/view?usp=sharing
+
 Flask + PostgreSQL JSON API for recording class attendance per cohort.
 Driver: **psycopg 3** (`psycopg[binary]`), chosen over psycopg2 because it binds parameters on the
 server (safer by design), has clean transaction/savepoint context managers, and is the maintained successor.
@@ -178,3 +180,5 @@ By default Flask only listens on this computer (`localhost`). To open it from a 
 2. Open `http://<that-address>:5000/docs` on the phone (`http://`, not `https://`).
 3. On Ubuntu the firewall may block it: `sudo ufw allow 5000/tcp` (remove it afterwards with `sudo ufw delete allow 5000/tcp`).
 4. Some routers (and guest Wi-Fi) block devices from reaching each other ("client isolation"); then it cannot work on that network.
+
+
