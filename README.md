@@ -11,20 +11,9 @@ Interactive API docs (Swagger UI): **http://localhost:5000/docs** once the app i
 
 ---
 
-## Part 1 — Create the project from scratch (folders and files)
+## Part 1 — Project layout
 
-```bash
-mkdir tracker-api && cd tracker-api
-mkdir -p app/repos app/routes db scripts tests
-touch app/__init__.py app/config.py app/db.py app/errors.py app/validation.py app/services.py app/openapi.py
-touch app/repos/__init__.py app/repos/catalog.py app/repos/classes.py app/repos/attendance.py app/repos/reports.py
-touch app/routes/__init__.py app/routes/catalog.py app/routes/classes.py app/routes/attendance.py \
-      app/routes/reports.py app/routes/docs.py
-touch db/schema.sql db/seed.sql scripts/init_db.py tests/conftest.py tests/test_business_rules.py
-touch wsgi.py requirements.txt pytest.ini .env.example .gitignore Dockerfile docker-compose.yml README.md DESIGN.md
-```
-
-Resulting layout (paste each file's code from the repository into the matching path):
+Folders and files, and what each one does:
 
 ```
 tracker-api/
