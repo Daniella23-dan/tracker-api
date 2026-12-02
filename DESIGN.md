@@ -37,6 +37,11 @@ Principle: **the database is the last line of defence** (so direct SQL or anothe
 | Who and when | `recorded_by` (latest writer), `recorded_at` (first), `updated_at` (trigger-stamped); `attendance_history` logs old/new status and who changed it. |
 | Archived = read-only | `block_archived` trigger on classes, enrollments, cohort_trainers, attendance. |
 
+### Validation: Python and the database
+* **Python** (`app/validation.py`) checks input first and returns a clear 422 that names the field: required text (trimmed, max 200 characters), email shape (`something@domain.tld`, no spaces), whole numbers, dates as `YYYY-MM-DD`, and exactly one of the four statuses. It only trims spaces; it changes nothing else.
+* **Email normalization:** emails are stored as typed. Case-insensitive uniqueness is enforced **in the database** by unique indexes on `lower(email)`, so `Mary@x.com` and `mary@x.com` are the same person. A CHECK also rejects values without `@`.
+* **Why both:** Python gives friendly messages and stops bad input early; the database stays the final guard if the API is bypassed.
+
 ## 3. Assumptions
 1. Trainees and trainers are identified by **unique email** (case-insensitive); names are not unique. This is how "the same person" is recognised when enrolling in a second cohort.
 2. **One class per cohort per date** (unique constraint). Two sessions in a day would need a start time.
